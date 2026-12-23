@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cats for Christ – A Christmas story with cats</title>
+<meta name="description" content="An interactive picture book for iPad about the first Christmas. Read or listen to Tovah’s story, watch the video, color the scenes, solve puzzles and follow the star to Bethlehem.">
+<meta name="theme-color" content="#121a4a">
+<link rel="canonical" href="https://kraigspear.github.io/cats-for-christ/">
+<link rel="icon" type="image/png" sizes="48x48" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cats for Christ">
+<meta property="og:title" content="Cats for Christ – A Christmas story with cats">
+<meta property="og:description" content="An interactive picture book for iPad about the first Christmas, with Tovah, a little orange cat in Bethlehem.">
+<meta property="og:url" content="https://kraigspear.github.io/cats-for-christ/">
+<meta property="og:image" content="https://kraigspear.github.io/cats-for-christ/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cats for Christ: three cats beside the manger, under a bright star">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* Colors from the app's StoryStyle.swift */
+:root { color-scheme: dark; --midnight: #121a4a; --twilight: #4a3b94; --snow: #f3f6ff; --gold: #ffc93d; --ink: #14183f; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--snow); background: var(--midnight); font: 1.125rem/1.6 system-ui, sans-serif; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, .store, nav { font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; }
+h1, h2, h3 { margin: 0; line-height: 1.1; text-wrap: balance; }
+h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); font-weight: 800; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .2em; }
+a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 6px; }
+.wrap { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+
+.sky { position: relative; background: linear-gradient(#0d133f, var(--midnight) 45%, var(--twilight)); }
+.sky > * { position: relative; }
+/* Stars stay in the margins and around Tovah, clear of the text. */
+.sky::before, .peek {
+  background:
+    radial-gradient(circle, #fffc 1px, #fff0 2px) 0 0 / 137px 151px,
+    radial-gradient(circle, #fff8 1.5px, #fff0 2.5px) 60px 40px / 211px 193px,
+    radial-gradient(circle, #fff5 1px, #fff0 2px) 110px 90px / 89px 107px;
+}
+.sky::before { content: ""; position: absolute; inset: 0; mask: linear-gradient(90deg, #000 calc(50% - 40rem), #0000 calc(50% - 37rem) calc(50% + 37rem), #000 calc(50% + 40rem)); }
+
+.top { background: #0d133f; }
+nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; padding-block: 1rem; font-weight: 700; }
+nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+nav div { display: flex; gap: 1.5rem; }
+
+.hero { display: grid; grid-template-columns: 5fr 7fr; align-items: center; gap: clamp(2rem, 5vw, 4.5rem); padding-block: clamp(1.5rem, 5vw, 4.5rem) clamp(3.5rem, 8vw, 7rem); }
+.hero .icon { width: 7.5rem; margin-bottom: 1.5rem; }
+.hero h1 { color: var(--gold); font-size: clamp(2.9rem, 6.5vw, 4.75rem); font-weight: 800; line-height: 1; }
+.hero .tagline { margin-block: .75rem 1.25rem; font-size: clamp(1.3rem, 2.4vw, 1.6rem); font-weight: 600; line-height: 1.3; }
+.store { display: inline-block; margin-top: 2rem; padding: .8rem 1.15rem; border-radius: 99px; white-space: nowrap; color: var(--midnight); background: var(--gold); font-weight: 800; line-height: 1.3; text-decoration: none; }
+.needs { margin-top: .9rem; font-size: 1rem; }
+a.store { box-shadow: 0 5px #a68328; }
+a.store:hover { background: #ffd664; }
+
+.ipad { position: relative; margin: 0; padding: clamp(8px, 1.5vw, 16px); border-radius: clamp(18px, 3vw, 34px); background: #07091a; box-shadow: inset 0 0 0 2px #7d84a8, 0 24px 50px #0007; }
+.ipad img { width: 100%; border-radius: clamp(10px, 1.7vw, 20px); }
+
+.features { padding-block: clamp(3.5rem, 8vw, 7rem); display: grid; gap: clamp(4.5rem, 10vw, 8rem); }
+.feature { display: grid; grid-template-columns: 7fr 5fr; align-items: center; gap: clamp(1.75rem, 5vw, 4.5rem); }
+.feature:nth-child(even) { grid-template-columns: 5fr 7fr; }
+.feature:nth-child(even) .ipad { order: 2; }
+.feature h2 { margin-bottom: 1rem; }
+.feature ul { margin: 1.25rem 0 0; padding: 0; list-style: none; display: grid; gap: .7rem; }
+.feature li { padding-left: 1.9rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23ffc93d' d='M10 0l2.2 7.8L20 10l-7.8 2.2L10 20l-2.2-7.8L0 10l7.8-2.2z'/%3E%3C/svg%3E") 0 .42em / 1rem no-repeat; }
+
+.tovah { width: clamp(150px, 20vw, 230px); margin: 0 auto; }
+.light-band { color: var(--ink); background: var(--snow); color-scheme: light; }
+.light-band .wrap { padding-block: clamp(3rem, 7vw, 5.5rem); }
+.light-band h2 { text-align: center; }
+.plans { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem; }
+.plan { padding: clamp(1.5rem, 3.5vw, 2.5rem); border-radius: 28px; background: #fff; }
+.plan.all { color: var(--snow); background: var(--midnight); }
+.plan h3 { font-size: 1.5rem; font-weight: 800; }
+.plan .price { margin-block: .25rem 1rem; font: 800 3rem/1.1 ui-rounded, "SF Pro Rounded", system-ui, sans-serif; }
+.plan.all .price { color: var(--gold); }
+.plan ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .5rem; }
+.plan .note { margin-top: 1.25rem; }
+
+.quiet { padding-block: clamp(3.5rem, 8vw, 6rem); text-align: center; }
+.quiet p { max-width: 38rem; margin: 1rem auto 0; }
+
+footer { background: #0d133f; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 2rem; padding-block: 1.5rem; font-size: 1rem; }
+footer .links { display: flex; gap: 1.5rem; }
+footer a { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (max-width: 760px) {
+  .hero, .feature, .feature:nth-child(even), .plans { grid-template-columns: minmax(0, 1fr); }
+  .feature:nth-child(even) .ipad { order: 0; }
+  .hero { text-align: center; }
+  .hero .icon { width: 6.5rem; margin-inline: auto; }
+  }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <nav aria-label="Main">
+    <a href="#top">Cats for Christ</a>
+    <div><a href="#features">Features</a><a href="#free">What’s free</a><a href="support.html">Support</a></div>
+  </nav>
+</div></header>
+
+<main id="top">
+<div class="sky">
+<section class="wrap hero">
+  <div>
+    <img class="icon" src="images/icon.webp" width="320" height="320" alt="App icon: Tovah the orange cat beneath a gold star">
+    <h1>Cats for Christ</h1>
+    <p class="tagline">A Christmas story with cats</p>
+    <p>Meet Tovah, a little orange cat in Bethlehem who loves catnip more than anything, until the night she hears a tiny cry from a stable.</p>
+    <!-- When the app is live, replace the next line with: <a class="store" href="https://apps.apple.com/app/id6851082741">Get it on the App Store</a> -->
+    <p class="store">Coming soon to the App Store</p>
+    <p class="needs">For iPad with iPadOS 26 or later</p>
+  </div>
+  <div>
+    <div class="ipad"><img src="images/title-1600.webp" srcset="images/title-800.webp 800w, images/title-1600.webp 1600w" sizes="(max-width: 760px) 92vw, 640px" width="1600" height="1103" fetchpriority="high" alt="The app’s first screen: three cats beside baby Jesus, Mary and Joseph in the stable, with buttons to read the story, watch the video, follow the star, color and solve puzzles"></div>
+  </div>
+</section>
+
+<div class="wrap features" id="features">
+  <section class="feature">
+    <div class="ipad"><img loading="lazy" src="images/story-1600.webp" srcset="images/story-800.webp 800w, images/story-1600.webp 1600w" sizes="(max-width: 760px) 92vw, 640px" width="1600" height="1103" alt="A story page: Tovah sits among purple catnip while the word “lived” is highlighted in the text"></div>
+    <div>
+      <h2>Read the story</h2>
+      <p>Tovah’s story is imagined. The birth of Jesus follows the Gospel of Luke, chapter 2.</p>
+      <ul>
+        <li>Eleven illustrated pages that move and respond to touch</li>
+        <li>Read it yourself, or tap Read to Me and follow each word as it is spoken</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="ipad"><img loading="lazy" src="images/video-1600.webp" srcset="images/video-800.webp 800w, images/video-1600.webp 1600w" sizes="(max-width: 760px) 92vw, 640px" width="1600" height="1200" alt="The video: three cats sit on a hill under a bright star, with the caption “Cats for Christ, meow to the Lord!”"></div>
+    <div>
+      <h2>Watch the video</h2>
+      <p>The story as a short film, with captions and songs.</p>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="ipad"><img loading="lazy" src="images/coloring-1600.webp" srcset="images/coloring-800.webp 800w, images/coloring-1600.webp 1600w" sizes="(max-width: 760px) 92vw, 640px" width="1600" height="1103" alt="A half-finished coloring page of Tovah under a tree, with drawing tools above and sixteen colors below"></div>
+    <div>
+      <h2>Color the scenes</h2>
+      <p>Nine coloring pages drawn from the story.</p>
+      <ul>
+        <li>Crayons, fill, eraser and undo</li>
+        <li>Your colors are kept for next time</li>
+        <li>Share or save a finished page</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="ipad"><img loading="lazy" src="images/puzzles-1600.webp" srcset="images/puzzles-800.webp 800w, images/puzzles-1600.webp 1600w" sizes="(max-width: 760px) 92vw, 640px" width="1600" height="1103" alt="A nine-piece puzzle of the stable scene, partly solved, with five pieces waiting beside it"></div>
+    <div>
+      <h2>Solve the puzzles</h2>
+      <p>Turn scenes into puzzles of 4, 9 or 16 pieces. Put in the last piece and the picture comes to life.</p>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="ipad"><img loading="lazy" src="images/star-1600.webp" srcset="images/star-800.webp 800w, images/star-1600.webp 1600w" sizes="(max-width: 760px) 92vw, 640px" width="1600" height="1200" alt="The Follow the Star game: Tovah stops to sniff catnip in Bethlehem while two cats and a sheep follow, and a bright star shines overhead"></div>
+    <div>
+      <h2>Follow the Star</h2>
+      <p>Drag the star across the sky to lead Tovah to Bethlehem.</p>
+      <ul>
+        <li>Catch little stars, find lost sheep and gather friends for the parade</li>
+        <li>No timer and no way to lose</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<div class="peek"><img class="tovah" loading="lazy" src="images/tovah.webp" width="520" height="520" alt=""></div>
+</div>
+
+<section class="light-band" id="free">
+  <div class="wrap">
+    <h2>The whole story is free</h2>
+    <div class="plans">
+      <div class="plan">
+        <h3>Free to read</h3>
+        <p class="price">$0</p>
+        <ul>
+          <li>The whole story</li>
+          <li>The narration</li>
+          <li>The video</li>
+          <li>Two coloring pages</li>
+          <li>Two puzzles</li>
+        </ul>
+      </div>
+      <div class="plan all">
+        <h3>All Activities</h3>
+        <p class="price">$3.99</p>
+        <ul>
+          <li>The Follow the Star game</li>
+          <li>All nine coloring pages</li>
+          <li>All nine puzzles</li>
+        </ul>
+        <p class="note">One purchase inside the app, with no subscription. It can be shared through Family Sharing. Price in US dollars.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap quiet">
+  <h2>Made for quiet time</h2>
+  <p>No ads. No accounts. No data collected. It even works without an internet connection. <a href="privacy.html">Read the privacy policy</a></p>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Kraig Spear</p>
+    <div class="links"><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a></div>
+  </div>
+</footer>
+</body>
+</html>
