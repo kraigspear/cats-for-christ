@@ -71,6 +71,14 @@ a.store:hover { background: #ffd664; }
 .feature ul { margin: 1.25rem 0 0; padding: 0; list-style: none; display: grid; gap: .7rem; }
 .feature li { padding-left: 1.9rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23ffc93d' d='M10 0l2.2 7.8L20 10l-7.8 2.2L10 20l-2.2-7.8L0 10l7.8-2.2z'/%3E%3C/svg%3E") 0 .42em / 1rem no-repeat; }
 
+/* TestFlight: remove this block, the section, and the hero link once the app is on the App Store. */
+.beta { padding-block: clamp(3.5rem, 8vw, 6rem); }
+.beta .wrap { max-width: 44rem; }
+.beta h2 { margin-bottom: 1rem; }
+.beta ol { margin: 1.5rem 0 0; padding-left: 1.4rem; display: grid; gap: .6rem; }
+.beta li::marker { color: var(--gold); font-weight: 800; }
+.beta .fine { margin-top: 2rem; font-size: 1rem; }
+
 .tovah { width: clamp(150px, 20vw, 230px); margin: 0 auto; }
 .light-band { color: var(--ink); background: var(--snow); color-scheme: light; }
 .light-band .wrap { padding-block: clamp(3rem, 7vw, 5.5rem); }
@@ -120,6 +128,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
     <!-- When the app is live, replace the next line with: <a class="store" href="https://apps.apple.com/app/id6851082741">Get it on the App Store</a> -->
     <p class="store">Coming soon to the App Store</p>
     <p class="needs">For iPad with iPadOS 26 or later</p>
+    <p class="needs"><a href="#testflight">Try it now with TestFlight</a></p>
   </div>
   <div>
     <div class="ipad"><img src="images/title-1600.webp" srcset="images/title-800.webp 800w, images/title-1600.webp 1600w" sizes="(max-width: 760px) 92vw, 640px" width="1600" height="1103" fetchpriority="high" alt="The app’s first screen: three cats beside baby Jesus, Mary and Joseph in the stable, with buttons to read the story, watch the video, follow the star, color and solve puzzles"></div>
@@ -210,6 +219,20 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
         <p class="note">One purchase inside the app, with no subscription. It can be shared through Family Sharing. Price in US dollars.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="beta" id="testflight">
+  <div class="wrap">
+    <h2>Try it before it’s released</h2>
+    <p>Cats for Christ is in beta testing, and your family can help. A grown-up joins with their own Apple Account, using Apple’s free TestFlight app.</p>
+    <ol>
+      <li>On your iPad, install <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight from the App Store</a>.</li>
+      <li>Open this page on the iPad and tap Join the beta.</li>
+      <li>Try it together, then tell us what you think with Send Beta Feedback in TestFlight.</li>
+    </ol>
+    <a class="store" href="https://testflight.apple.com/join/pZQFQbZN">Join the beta</a>
+    <p class="fine">Places are limited. You can unlock All Activities in the beta without being charged, but the unlock doesn’t carry over to the App Store version. While you test, Apple shares crash reports, basic usage and any feedback you send with the developer.</p>
   </div>
 </section>
 
